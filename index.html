@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>My Smart Tasks</h1>
+      <div id="stats-bar" class="stats-bar">
+        <span>Total: <strong id="stats-total">0</strong></span>
+        <span>Pending: <strong id="stats-pending">0</strong></span>
+        <span>Completed Today: <strong id="stats-completed-today">0</strong></span>
+      </div>
+    </header>
+
+    <main>
+      <form id="task-form" class="task-form">
+        <div class="form-row">
+          <input type="text" id="task-title" placeholder="What's your main task?" required>
+          <select id="task-priority">
+            <option value="Medium">Medium Priority</option>
+            <option value="High">High Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
+          <button type="submit" class="btn btn-add">+</button>
+        </div>
+        <div class="form-details">
+          <textarea id="task-description" placeholder="Add a description..."></textarea>
+          <div class="form-row">
+            <label for="task-deadline">Deadline:</label>
+            <input type="date" id="task-deadline">
+            <label for="task-tags">Tags (comma separated):</label>
+            <input type="text" id="task-tags" placeholder="e.g. work, project, personal">
+          </div>
+        </div>
+      </form>
+
+      <div id="controls" class="controls">
+        <input type="text" id="search-input" placeholder="Search tasks...">
+        <select id="filter-priority">
+          <option value="all">All Priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <select id="filter-status">
+          <option value="all">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+        </select>
+        <select id="filter-tags">
+          <option value="all">All Tags</option>
+          </select>
+      </div>
+
+      <ul id="task-list" class="task-list">
+        </ul>
+
+      <template id="edit-form-template">
+        <form class="edit-form">
+          <input type="text" class="edit-title" required>
+          <textarea class="edit-description"></textarea>
+          <div class="edit-row">
+            <select class="edit-priority">
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <input type="date" class="edit-deadline">
+          </div>
+          <input type="text" class="edit-tags" placeholder="Tags (comma separated)">
+          <div class="edit-actions">
+            <button type="button" class="btn btn-cancel">Cancel</button>
+            <button type="submit" class="btn btn-save">Save</button>
+          </div>
+        </form>
+      </template>
+
+    </main>
+  </div>
+
+</body>
+</html>
